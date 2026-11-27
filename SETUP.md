@@ -6,14 +6,16 @@ The phone numbers are ready. GitHub still needs you to switch the website on (st
 
 ## A. Switch the website on
 
-GitHub will not publish the site until you pick **GitHub Actions** as the source. The first **Deploy website** run failed for that reason. The log says: ensure GitHub Pages has been enabled.
+GitHub will not publish until this repository has a Pages site. Choosing **GitHub Actions** in the menu is not enough if the page never shows a site address. GitHub's own record for this repo still says Pages is off, which is why publish answers "Not Found".
 
 1. Open [Pages settings](https://github.com/captainwild88/Snake_watch/settings/pages).
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Open [Deploy website](https://github.com/captainwild88/Snake_watch/actions/workflows/pages.yml). Use the newest run on `main` (do not re-run an older failed run; that repeats the old steps).
-4. If there is no green run yet, click **Run workflow**, leave the branch on **main**, then click the green **Run workflow**.
-5. Wait until that row is a green tick. That usually takes about a minute.
-6. Open the site. GitHub shows the address on the Pages settings page. It will be one of these (both are the same site):
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Branch: **main**, folder: **/ (root)**. Click **Save**.
+4. Wait until the page shows a site address (it can say the site is being built).
+5. Set **Source** back to **GitHub Actions**. Leave it there.
+6. Open [Deploy website](https://github.com/captainwild88/Snake_watch/actions/workflows/pages.yml). Click **Run workflow**, branch **main**, then the green **Run workflow**. Do not re-run an older failed run. That repeats the old steps.
+7. Wait until that newest row is a green tick.
+8. Open the address GitHub shows on the Pages settings page:
    - https://captainwild88.github.io/snake_watch/
    - https://captainwild88.github.io/Snake_watch/
 
