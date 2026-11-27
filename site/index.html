@@ -57,12 +57,6 @@
         <h2 id="map-heading">Recent sightings</h2>
         <p class="lede">Northam, Toodyay, York, Bakers Hill, Grass Valley and Clackline. Pins fade and drop off after 24 hours.</p>
         <div id="map" role="region" aria-label="Map of Northam and surrounds"></div>
-        <ul class="legend">
-          <li><i class="swatch swatch-brown"></i>Brown / dugite</li>
-          <li><i class="swatch swatch-tiger"></i>Tiger</li>
-          <li><i class="swatch swatch-python"></i>Python</li>
-          <li><i class="swatch swatch-unsure"></i>Not sure</li>
-        </ul>
         <div class="row">
           <button type="button" id="locate-btn" class="btn btn-secondary">Locate me</button>
           <button type="button" id="report-btn" class="btn btn-primary">Report snake</button>
@@ -73,13 +67,6 @@
           <h3>Where was the snake?</h3>
           <p id="pin-status">No pin yet. Tap the map, or use your location.</p>
           <button type="button" id="use-location" class="btn btn-secondary">Use my location</button>
-          <p class="block" id="type-label">What did it look like?</p>
-          <div class="types" role="radiogroup" aria-labelledby="type-label">
-            <label class="type"><input type="radio" name="type" value="brown"> Brown / dugite</label>
-            <label class="type"><input type="radio" name="type" value="tiger"> Tiger</label>
-            <label class="type"><input type="radio" name="type" value="python"> Python</label>
-            <label class="type"><input type="radio" name="type" value="unsure" checked> Not sure</label>
-          </div>
           <label class="block" for="note">Short note (optional)</label>
           <textarea id="note" name="note" maxlength="140" placeholder="On the verge, near the river path"></textarea>
           <p id="note-count" class="count">0 / 140</p>

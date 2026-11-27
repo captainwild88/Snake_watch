@@ -20,6 +20,7 @@ test("pages assets are relative so a custom domain and GitHub Pages both work", 
   assert.match(html, /Do not try to catch/);
   assert.match(html, /maxlength="140"/);
   assert.equal(NOTE_MAX, 140);
+  assert.doesNotMatch(html, /Brown \/ dugite|name="type"|What did it look like/);
 
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
   assert.equal(manifest.start_url, "./");
@@ -33,6 +34,7 @@ test("pages assets are relative so a custom domain and GitHub Pages both work", 
 
 test("the map box matches the Worker and config has no secret", () => {
   const app = fs.readFileSync(path.join(root, "js", "app.js"), "utf8");
+  assert.doesNotMatch(app, /Brown \/ dugite|typeLabel|name=type/);
   assert.match(app, /minLat:\s*-32\.2\b/);
   assert.match(app, /maxLat:\s*-31\.25\b/);
   assert.match(app, /minLng:\s*116\.15\b/);

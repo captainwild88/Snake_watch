@@ -12,12 +12,16 @@
   };
   const POLL_MS = 30000;
   const TTL_MS = 24 * 60 * 60 * 1000;
-  const TYPES = {
-    brown: { label: "Brown / dugite", color: "#7a3e09" },
-    tiger: { label: "Tiger", color: "#c2410c" },
-    python: { label: "Python", color: "#1d4e89" },
-    unsure: { label: "Not sure", color: "#3f3f46" },
-  };
+  // Amber snake with a dark outline so it stays visible on pale and green map tiles.
+  const SNAKE_PIN_SVG =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">' +
+    '<path d="M6.5 23.5C10 13 14.5 12.5 16 18.5C17.4 24 21 24.5 25 16" fill="none" stroke="#161616" stroke-width="7.5" stroke-linecap="round"/>' +
+    '<path d="M6.5 23.5C10 13 14.5 12.5 16 18.5C17.4 24 21 24.5 25 16" fill="none" stroke="#f5c400" stroke-width="4.6" stroke-linecap="round"/>' +
+    '<circle cx="25.2" cy="15.4" r="4.5" fill="#161616"/>' +
+    '<circle cx="25.2" cy="15.4" r="3.2" fill="#f5c400"/>' +
+    '<circle cx="26.3" cy="14.6" r="0.95" fill="#161616"/>' +
+    '<path d="M28.2 15.8L31.2 13.8M28.2 15.8L31.2 17.6" fill="none" stroke="#e85d04" stroke-width="1.5" stroke-linecap="round"/>' +
+    "</svg>";
 
   const contactsEl = document.querySelector("#contacts");
   const statusEl = document.querySelector("#map-status");
@@ -63,10 +67,6 @@
 
   function inRegion(lat, lng) {
     return lat >= REGION.minLat && lat <= REGION.maxLat && lng >= REGION.minLng && lng <= REGION.maxLng;
-  }
-
-  function typeLabel(type) {
-    return (TYPES[type] && TYPES[type].label) || "Snake";
   }
 
   function formatAge(ts) {
@@ -168,23 +168,13 @@
     return card;
   }
 
-  function pinIcon(type) {
-    const color = (TYPES[type] && TYPES[type].color) || TYPES.unsure.color;
+  function pinIcon(draft) {
     return L.divIcon({
-      className: "snake-pin",
-      iconSize: [30, 30],
-      iconAnchor: [15, 15],
-      popupAnchor: [0, -16],
-      html: '<span style="background:' + color + '"></span>',
-    });
-  }
-
-  function draftIcon() {
-    return L.divIcon({
-      className: "draft-pin",
-      iconSize: [30, 30],
-      iconAnchor: [15, 15],
-      html: "<span></span>",
+      className: draft ? "draft-pin" : "snake-pin",
+      iconSize: [32, 32],
+      iconAnchor: [16, 16],
+      popupAnchor: [0, -18],
+      html: SNAKE_PIN_SVG,
     });
   }
 
@@ -227,8 +217,8 @@
     }
     draft = { lat: lat, lng: lng };
     if (draftMarker) map.removeLayer(draftMarker);
-    draftMarker = L.marker([lat, lng], { icon: draftIcon(), zIndexOffset: 1000 }).addTo(map);
-    pinStatus.textContent = "Pin set. Choose a type if you know it, then submit.";
+    draftMarker = L.marker([lat, lng], { icon: pinIcon(true), zIndexOffset: 1000 }).addTo(map);
+    pinStatus.textContent = "Pin set. Add a note if you want, then submit.";
     setReportError("");
   }
 
@@ -250,8 +240,6 @@
     clearDraft();
     noteEl.value = "";
     noteCount.textContent = "0 / 140";
-    const unsure = form.querySelector('input[value="unsure"]');
-    if (unsure) unsure.checked = true;
     const trap = document.querySelector("#hp_field");
     if (trap) trap.value = "";
     setReportError("");
@@ -299,15 +287,12 @@
         setReportError("Tap the map where you saw the snake, or use your location.");
         return;
       }
-      const chosen = form.querySelector("input[name=type]:checked");
-      const type = chosen ? chosen.value : "unsure";
       const website = document.querySelector("#hp_field");
       submitBtn.disabled = true;
       try {
         const data = await post("/api/sightings", {
           lat: draft.lat,
           lng: draft.lng,
-          type: type,
           note: noteEl.value,
           hp_field: website ? website.value : "",
         });
@@ -415,7 +400,7 @@
     root.className = "popup";
     const title = document.createElement("p");
     title.className = "popup-title";
-    title.textContent = typeLabel(sighting.type);
+    title.textContent = "Snake";
     const age = document.createElement("p");
     age.textContent = ageText(sighting);
     root.append(title, age);
@@ -436,7 +421,7 @@
       sightingLayer.clearLayers();
       for (const sighting of fresh) {
         const marker = L.marker([sighting.lat, sighting.lng], {
-          icon: pinIcon(sighting.type),
+          icon: pinIcon(false),
           opacity: pinOpacity(sighting.lastSeenAt),
         });
         marker.bindPopup(popupElement(sighting));
@@ -465,7 +450,7 @@
       item.className = "sighting";
       const title = document.createElement("p");
       title.className = "sighting-title";
-      title.textContent = typeLabel(sighting.type) + " · " + ageText(sighting);
+      title.textContent = "Snake · " + ageText(sighting);
       item.append(title);
       if (sighting.note) {
         const note = document.createElement("p");

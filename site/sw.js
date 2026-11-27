@@ -1,6 +1,6 @@
 // Saves the catcher list on the phone after the first visit.
 // Sightings and map tiles still need a connection.
-const CACHE = "snake-watch-v1";
+const CACHE = "snake-watch-v2";
 const ASSETS = [
   "./",
   "./index.html",
