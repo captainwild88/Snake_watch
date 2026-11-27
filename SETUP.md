@@ -10,9 +10,9 @@ GitHub will not publish the site until you pick **GitHub Actions** as the source
 
 1. Open [Pages settings](https://github.com/captainwild88/Snake_watch/settings/pages).
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Open the failed run: [Deploy website](https://github.com/captainwild88/Snake_watch/actions/runs/45973644403).
-4. Click **Re-run jobs** (top right). If you do not see it, open [Deploy website](https://github.com/captainwild88/Snake_watch/actions/workflows/pages.yml), click **Run workflow**, branch **main**, then the green **Run workflow**.
-5. Wait until the row is a green tick. That usually takes about a minute.
+3. Open [Deploy website](https://github.com/captainwild88/Snake_watch/actions/workflows/pages.yml). Use the newest run on `main` (do not re-run an older failed run; that repeats the old steps).
+4. If there is no green run yet, click **Run workflow**, leave the branch on **main**, then click the green **Run workflow**.
+5. Wait until that row is a green tick. That usually takes about a minute.
 6. Open the site. GitHub shows the address on the Pages settings page. It will be one of these (both are the same site):
    - https://captainwild88.github.io/snake_watch/
    - https://captainwild88.github.io/Snake_watch/

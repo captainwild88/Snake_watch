@@ -1,5 +1,9 @@
 # Publishes the phone site to GitHub Pages.
 # Source: GitHub Actions. The site folder is the whole website.
+#
+# Upload and publish are separate jobs. Publish starts only after the upload
+# job has finished, so the github-pages artifact is visible. Doing both in one
+# job races: deploy-pages can look before the artifact is listed.
 
 name: Deploy website
 
@@ -24,11 +28,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out the repo
         uses: actions/checkout@v4
@@ -41,6 +42,17 @@ jobs:
         with:
           path: site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Publish GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

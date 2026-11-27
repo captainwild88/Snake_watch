@@ -1,8 +1,11 @@
 # Deploys the sightings Worker to Cloudflare when worker files change,
 # writes the public Worker URL into site/js/config.js, and republishes the website.
 # Needs repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
-# See SETUP.md. Until those secrets exist, this job fails on purpose and the
-# phone numbers on the website still work.
+# See SETUP.md. Until those secrets exist, the deploy job fails on purpose and
+# the phone numbers on the website still work.
+#
+# The Pages republish is its own job and waits for the upload job to finish,
+# same as Deploy website. Otherwise publish can start before the artifact exists.
 
 name: Deploy Worker
 
@@ -28,9 +31,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out the repo
         uses: actions/checkout@v4
@@ -50,7 +50,6 @@ jobs:
         run: node --test tests/*.test.mjs worker/test/*.test.js
 
       - name: Deploy to Cloudflare
-        id: worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -74,6 +73,17 @@ jobs:
         with:
           path: site
 
+  publish:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Publish GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
