@@ -68,6 +68,18 @@ jobs:
             git push
           fi
 
+      - name: Ensure GitHub Pages is enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
+            echo "GitHub Pages is already enabled."
+          else
+            echo "Creating the GitHub Pages site (GitHub Actions source)."
+            gh api --method POST "repos/${{ github.repository }}/pages" -f build_type=workflow
+          fi
+
       - name: Upload the website
         uses: actions/upload-pages-artifact@v3
         with:

@@ -37,6 +37,22 @@ jobs:
       - name: Check the catcher list and the Worker
         run: node --test tests/*.test.mjs worker/test/*.test.js
 
+      # deploy-pages returns 404 until a Pages site exists. Selecting
+      # "GitHub Actions" in Settings does not always create that site.
+      # This call creates it with build_type workflow when it is missing.
+      # 409 means it already exists.
+      - name: Ensure GitHub Pages is enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
+            echo "GitHub Pages is already enabled."
+          else
+            echo "Creating the GitHub Pages site (GitHub Actions source)."
+            gh api --method POST "repos/${{ github.repository }}/pages" -f build_type=workflow
+          fi
+
       - name: Upload the website
         uses: actions/upload-pages-artifact@v3
         with:
