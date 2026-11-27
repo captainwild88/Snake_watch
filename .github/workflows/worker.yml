@@ -4,8 +4,7 @@
 # See SETUP.md. Until those secrets exist, the deploy job fails on purpose and
 # the phone numbers on the website still work.
 #
-# The Pages republish is its own job and waits for the upload job to finish,
-# same as Deploy website. Otherwise publish can start before the artifact exists.
+# The Pages republish waits for the upload job, same as Deploy website.
 
 name: Deploy Worker
 
@@ -33,10 +32,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out the repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -68,34 +67,21 @@ jobs:
             git push
           fi
 
-      - name: Ensure GitHub Pages is enabled
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
-            echo "GitHub Pages is already enabled."
-          else
-            echo "Creating the GitHub Pages site (GitHub Actions source)."
-            gh api --method POST "repos/${{ github.repository }}/pages" -f build_type=workflow
-          fi
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
 
       - name: Upload the website
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
   publish:
     needs: deploy
     runs-on: ubuntu-latest
-    permissions:
-      actions: read
-      pages: write
-      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Publish GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
