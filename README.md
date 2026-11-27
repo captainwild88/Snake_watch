@@ -2,9 +2,9 @@
 
 Phone numbers for snake catchers around Northam, Western Australia, and a shared map of recent sightings.
 
-**Website:** https://captainwild88.github.io/snake_watch/
+**Website (after the one-time Pages switch in [SETUP.md](SETUP.md)):** https://captainwild88.github.io/snake_watch/
 
-The catcher list and the **Call** buttons work as soon as that page is up. The live map turns on after the one-time Cloudflare steps in [SETUP.md](SETUP.md). No account and no login.
+The catcher list and the **Call** buttons work as soon as that page is up. The live map turns on after the Cloudflare steps in [SETUP.md](SETUP.md). No account and no login.
 
 ## On the site
 

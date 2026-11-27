@@ -1,6 +1,25 @@
 # Set up Snake Watch
 
-This is for Brody. You do not need to write code. The website can already show the phone numbers before you do any of this. These steps turn on the shared snake map, and they tell you how to change a number or add your own web address later.
+This is for Brody. You do not need to write code.
+
+The phone numbers are ready. GitHub still needs you to switch the website on (step A, about one minute). The shared snake map needs two Cloudflare secrets after that (steps 1 to 4).
+
+## A. Switch the website on
+
+GitHub will not publish the site until you pick **GitHub Actions** as the source. The first **Deploy website** run failed for that reason. The log says: ensure GitHub Pages has been enabled.
+
+1. Open [Pages settings](https://github.com/captainwild88/Snake_watch/settings/pages).
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Open the failed run: [Deploy website](https://github.com/captainwild88/Snake_watch/actions/runs/45973644403).
+4. Click **Re-run jobs** (top right). If you do not see it, open [Deploy website](https://github.com/captainwild88/Snake_watch/actions/workflows/pages.yml), click **Run workflow**, branch **main**, then the green **Run workflow**.
+5. Wait until the row is a green tick. That usually takes about a minute.
+6. Open the site. GitHub shows the address on the Pages settings page. It will be one of these (both are the same site):
+   - https://captainwild88.github.io/snake_watch/
+   - https://captainwild88.github.io/Snake_watch/
+
+The catcher list and **Call** buttons work as soon as that page loads. The map says sightings are not connected yet. That is normal until step 4.
+
+## B. Turn on the shared map
 
 You need:
 
@@ -132,7 +151,7 @@ You do not change any file paths. The same website files work in the GitHub fold
 
 | What you see | What to do |
 | --- | --- |
-| **Deploy website** is red and mentions GitHub Pages | Open [Pages settings](https://github.com/captainwild88/snake_watch/settings/pages). Set **Source** to **GitHub Actions**. Then open the red run and click **Re-run jobs**. |
+| **Deploy website** is red and says Pages has not been enabled, or "Not Found" | Do step A above. Set **Source** to **GitHub Actions**, then **Re-run jobs**. |
 | **Deploy Worker** is red and says secrets are needed | Do steps 1 and 2, then **Re-run jobs**. The phone numbers still work. |
 | **Deploy Worker** mentions KV, authentication, or permission | Add **Account → Workers KV Storage → Edit** as described in step 2, then re-run. Do not add D1. |
 | **Deploy Worker** says there is no workers.dev address | Pick a subdomain in Cloudflare (step 3), then re-run. |
