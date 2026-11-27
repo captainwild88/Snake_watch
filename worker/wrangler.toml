@@ -1,0 +1,11 @@
+name = "snake-watch"
+main = "src/index.js"
+compatibility_date = "2026-11-27"
+workers_dev = true
+
+# Deploy Worker fills in the real KV namespace id just before upload,
+# then puts this placeholder back. The id belongs to one Cloudflare
+# account, so it is not stored in the repo.
+[[kv_namespaces]]
+binding = "SIGHTINGS"
+id = "REPLACE_AT_DEPLOY"

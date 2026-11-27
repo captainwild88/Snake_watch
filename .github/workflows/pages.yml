@@ -1,0 +1,50 @@
+# Publishes the phone site to GitHub Pages.
+# Source: GitHub Actions. The site folder is the whole website.
+
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "worker/**"
+      - "SETUP.md"
+      - "README.md"
+      - ".gitignore"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: deploy-website
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Check the catcher list and the Worker
+        run: node --test tests/*.test.mjs worker/test/*.test.js
+
+      - name: Upload the website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Publish GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Write the link into the job summary
+        run: |
+          echo "### Snake Watch" >> "$GITHUB_STEP_SUMMARY"
+          echo "${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"

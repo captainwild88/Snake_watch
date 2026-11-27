@@ -1,0 +1,4 @@
+Leaflet 1.9.4
+https://leafletjs.com/
+License: BSD-2-Clause (see LICENSE in this folder)
+Copied here so the map works without another website. Do not edit these files.

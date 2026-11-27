@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#12382a">
+  <meta name="description" content="Snake catcher phone numbers for Northam, Western Australia, and a map of recent sightings around Toodyay, York, Bakers Hill, Grass Valley and Clackline.">
+  <title>Snake Watch — Northam snake catchers</title>
+  <link rel="icon" href="icons/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#catchers-heading">Skip to catcher phone numbers</a>
+
+  <header class="top">
+    <div class="wrap brand">
+      <img src="icons/icon-192.png" width="56" height="56" alt="">
+      <div>
+        <h1>Snake Watch</h1>
+        <p>Northam and surrounds</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="emergency" aria-label="Snakebite">
+    <div class="wrap">
+      <p class="emergency-kicker">Snakebite</p>
+      <h2>Call 000 now</h2>
+      <ul>
+        <li>Keep the person still and calm.</li>
+        <li>Firm bandage over the bite, then the whole limb, and splint it. Do not wash, cut, or suck the bite. No tourniquet.</li>
+        <li>Note the time. Follow the ambulance operator's instructions.</li>
+      </ul>
+      <a class="btn btn-000" href="tel:000">Call 000</a>
+      <a class="jump" href="#catchers-heading">I need a catcher, not an ambulance</a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <p class="dont">Do not try to catch, kill, or corner the snake. Keep well back, bring pets and children inside, and call a catcher.</p>
+    <noscript>
+      <p class="dont">JavaScript is off, so the catcher list can't load. Call 000 for a snakebite, and turn JavaScript on to see local numbers.</p>
+    </noscript>
+
+    <main>
+      <section aria-labelledby="catchers-heading">
+        <h2 id="catchers-heading">Call a catcher</h2>
+        <p class="lede">One tap rings them. Jaydes is listed first because the Shire of Northam recommends them.</p>
+        <div id="contacts"></div>
+      </section>
+
+      <section aria-labelledby="map-heading">
+        <h2 id="map-heading">Recent sightings</h2>
+        <p class="lede">Northam, Toodyay, York, Bakers Hill, Grass Valley and Clackline. Pins fade and drop off after 24 hours.</p>
+        <div id="map" role="region" aria-label="Map of Northam and surrounds"></div>
+        <ul class="legend">
+          <li><i class="swatch swatch-brown"></i>Brown / dugite</li>
+          <li><i class="swatch swatch-tiger"></i>Tiger</li>
+          <li><i class="swatch swatch-python"></i>Python</li>
+          <li><i class="swatch swatch-unsure"></i>Not sure</li>
+        </ul>
+        <div class="row">
+          <button type="button" id="locate-btn" class="btn btn-secondary">Locate me</button>
+          <button type="button" id="report-btn" class="btn btn-primary">Report snake</button>
+        </div>
+        <p id="map-status" class="status" role="status"></p>
+
+        <form id="report-sheet" class="sheet" hidden>
+          <h3>Where was the snake?</h3>
+          <p id="pin-status">No pin yet. Tap the map, or use your location.</p>
+          <button type="button" id="use-location" class="btn btn-secondary">Use my location</button>
+          <p class="block" id="type-label">What did it look like?</p>
+          <div class="types" role="radiogroup" aria-labelledby="type-label">
+            <label class="type"><input type="radio" name="type" value="brown"> Brown / dugite</label>
+            <label class="type"><input type="radio" name="type" value="tiger"> Tiger</label>
+            <label class="type"><input type="radio" name="type" value="python"> Python</label>
+            <label class="type"><input type="radio" name="type" value="unsure" checked> Not sure</label>
+          </div>
+          <label class="block" for="note">Short note (optional)</label>
+          <textarea id="note" name="note" maxlength="140" placeholder="On the verge, near the river path"></textarea>
+          <p id="note-count" class="count">0 / 140</p>
+          <div class="hp" aria-hidden="true">
+            <label>Leave this empty<input type="text" id="hp_field" name="hp_field" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <p id="report-error" class="form-error" role="alert"></p>
+          <div class="row">
+            <button type="submit" id="submit-report" class="btn btn-primary">Submit report</button>
+            <button type="button" id="cancel-report" class="btn btn-secondary">Cancel</button>
+          </div>
+        </form>
+
+        <p id="sighting-empty" hidden>No reports in the last 24 hours.</p>
+        <ul id="sighting-list" class="sighting-list"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>Community tool for a bad snake season around Northam. Not an official Shire app. Numbers can change — if one doesn't connect, try the next catcher.</p>
+      <p>Map tiles &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Map library: Leaflet.</p>
+      <button type="button" id="install-btn" class="btn btn-secondary" hidden>Add Snake Watch to your home screen</button>
+      <p id="ios-hint" hidden>On iPhone: tap Share, then Add to Home Screen.</p>
+    </footer>
+  </div>
+
+  <script src="data/contacts.js"></script>
+  <script src="js/config.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
